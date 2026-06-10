@@ -170,12 +170,12 @@ Use the [GSResponse](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSResponse-
 ```php
 if($response->getErrorCode()==0)
 { // SUCCESS! response status = OK
-echo "Success in setStatus operation.";
+  echo "Success in setStatus operation.";
 }
 else
 { // Error
-echo ("Got error on setStatus: " . $response->getErrorMessage());
-error_log($response->getLog());
+  echo ("Got error on setStatus: " . $response->getErrorMessage());
+  error_log($response->getLog());
 }
 ```
 
@@ -193,14 +193,14 @@ $response = $request->send();
 // Handle 'getUserInfo' response
 if ($response->getErrorCode()==0) 
 { // SUCCESS! response status = OK
-$nickname = $response->getString("nickname","");
-$age= $response->getInt("age",0);
-echo ("User name: " . $nickname . "; The user's age: " . $age);
+  $nickname = $response->getString("nickname","");
+  $age= $response->getInt("age",0);
+  echo ("User name: " . $nickname . "; The user's age: " . $age);
 }
 else
 {
-echo ("Got error on getUserInfo: " . $response->getErrorMessage());
-error_log($response->getLog());
+  echo ("Got error on getUserInfo: " . $response->getErrorMessage());
+  error_log($response->getLog());
 }
 ```
 
@@ -219,12 +219,16 @@ For example, Gigya signs the socialize.getUserInfo method response. The followin
 if ($response->getErrorCode()==0)
 { // SUCCESS! response status = OK
 // Validate the signature
-$valid = SigUtils::validateUserSignature($response->getString("UID",""), $response->getString("signatureTimestamp",""),
-$secretKey, $response->getString("UIDSignature",""));
-if ($valid)
-echo ("signature is valid");
-else
-echo ("Fraud!!!");
+  $valid = SigUtils::validateUserSignature($response->getString("UID",""), $response->getString("signatureTimestamp",""),
+  $secretKey, $response->getString("UIDSignature",""));
+  if ($valid)
+  {
+    echo ("signature is valid");
+  }
+  else
+  {
+    echo ("Fraud!!!");
+  }
 }
 ```
 
