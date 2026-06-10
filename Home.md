@@ -1,5 +1,8 @@
 # PHP Server SDK for SAP Customer Data Cloud  
 
+This document is a practical step-by-step guide for programmers who wish to integrate the Gigya service into their PHP application.  
+
+
 ## Supported PHP Versions
 
 The Latest PHP SDK supports:
