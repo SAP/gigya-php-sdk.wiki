@@ -98,12 +98,12 @@ $response = $request->send();
 // Step 4 - handling the request's response.
 if($response->getErrorCode()==0)
 { // SUCCESS! response status = OK
-&nbsp;&nbsp;echo "Success in setStatus operation.";
+  echo "Success in setStatus operation.";
 }
 else
 { // Error
-&nbsp;&nbsp;echo ("Got error on setStatus: " . $response->getErrorMessage());
-&nbsp;&nbsp;error_log($response->getLog());
+  echo ("Got error on setStatus: " . $response->getErrorMessage());
+  error_log($response->getLog());
 }
 ```
 
