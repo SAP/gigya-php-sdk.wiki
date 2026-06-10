@@ -12,4 +12,7 @@
 
 # Exceptions  
 
-
+| Class Name  | Description | 
+|:-----|:-----| 
+| GSException  | General Gigya exception. | 
+| GSKeyNotFoundException  | Extends GSException. Thrown when attempting to fetch a key that does not exist. | 
