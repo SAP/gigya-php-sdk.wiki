@@ -50,7 +50,11 @@ If you are upgrading from a former version, make sure to read the SDK's [Change 
 
 ### Obtaining Gigya's APIKey and Secret key
 
-Making API calls requires an API Key and a Secret Key which are obtained from the Site Dashboard page on the Gigya website. The Secret Key must be kept secret and never transmitted to an untrusted client or over insecure networks. The API Key and the Secret Key are required parameters in each request (further ahead in this document you will find guidance for sending requests).
+Making API calls requires an API Key and a Secret Key which are obtained from the Site Dashboard page of the SAP Customer Data Cloud admin console. The Secret Key must be kept secret and never transmitted to an untrusted client or over insecure networks. The API Key and the Secret Key are required parameters in each request (further ahead in this document you will find guidance for [sending requests](https://github.com/SAP/gigya-php-sdk/wiki#sending-a-request)).  
+
+Note that using a partner secret key for signing requests is no longer officially supported. you should always use authorization bearer tokens or application key/secret pair for server side implementations.  
+
+
 
 ### Including GSSDK in your PHP Application
 
@@ -69,7 +73,9 @@ You should now be able to compile your project successfully.
 
 ## Logging in the User
 
-The first interaction with Gigya must always be logging in. If the user is not logged in, you cannot access their social profile nor perform social activities, such as setting their status. Sending requests requires an identified Gigya user (the identification of whom is performed using the UID parameter) with an active session. A user session is created when a user logs in via the Gigya service. Log users in through your client application using our Web SDK methods: socialize.login, socialize.notifyLogin, or using our ready made Login Add-on.
+The first interaction with Gigya must always be logging in. If the user is not logged in, you cannot access their social profile nor perform social activities, such as setting their status. Sending requests requires an identified Gigya user (the identification of whom is performed using the UID parameter) with an active session. A user session is created when a user logs in via the Gigya service. Log users in through your client application using our Web SDK methods: [socialize.login](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4176b0ef70b21014bbc5a10ce4041860.html), [socialize.notifyLogin](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41773d6170b21014bbc5a10ce4041860.html?locale=en-US&state=PRODUCTION&version=SHIP), or using our ready made [Login Widget](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417916f470b21014bbc5a10ce4041860.html).  
+
+<img src="https://help.sap.com/doc/8b8d6fffe113457094a17701f63e3d6a/SHIP/en-US/loioa944d20b6cae10149d7e4133e4041860_LowRes.gif" />
 
 To learn more about the login process, see Social Login.
 
