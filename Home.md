@@ -43,10 +43,10 @@ If you are upgrading from a former version, make sure to read the SDK's [Change 
 
 ### Next Steps
 1. [Obtain Gigya's APIKey and Secret key](https://github.com/SAP/gigya-php-sdk/wiki#obtaining-gigyas-apikey-and-secret-key).
-2. Include GSSDK.php in your PHP application.
-3. Log the user in.
-4. Use Gigya's API - Send Requests.
-5. Optional: incorporate security measures.
+2. [Include GSSDK.php in your PHP application](https://github.com/SAP/gigya-php-sdk/wiki#including-gssdk-in-your-php-application).
+3. [Log the user in](https://github.com/SAP/gigya-php-sdk/wiki#logging-in-the-user).
+4. [Use Gigya's API - Send Requests](https://github.com/SAP/gigya-php-sdk/wiki#sending-a-request).
+5. [Optional: incorporate security measures](https://github.com/SAP/gigya-php-sdk/wiki#sending-a-request).
 
 ### Obtaining Gigya's APIKey and Secret key
 
