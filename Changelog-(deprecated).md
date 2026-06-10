@@ -1,5 +1,5 @@
 # PHP SDK Change Log (Past)
-#### For current releases as an Open Source SDK see the [Releases page](https://github.com/SAP/gigya-php-sdk/releases).
+#### For current releases of the Open Source version of this SDK see the [Releases page](https://github.com/SAP/gigya-php-sdk/releases).
 
 ## Version 3.x - June 2020
 
