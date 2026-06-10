@@ -1,6 +1,6 @@
 # PHP Server SDK for SAP Customer Data Cloud  
 
-This document is a practical step-by-step guide for programmers who wish to integrate the Gigya service into their PHP application. Follow the steps below to get started, and use the [Library Reference](https://github.com/SAP/gigya-php-sdk/wiki/PHP-Reference) while implementing.  
+This document is a practical step-by-step guide for programmers who wish to integrate the Gigya service into their PHP application. Follow the steps below to get started, and use the [Library Reference](https://github.com/SAP/gigya-php-sdk/wiki/1-%E2%80%90-PHP-Reference) while implementing.  
 
 
 ## Supported PHP Versions
@@ -81,7 +81,7 @@ To learn more about the login process, see [Social Login](https://help.sap.com/d
 
 ## Sending a Request
 
-After you have logged in the user, you may use the [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSRequest-PHP) class to access the user profile and perform various activities. This is implemented using GSRequest's send method. The following code sends a request to set the current user's status to "I feel great":
+After you have logged in the user, you may use the [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/1.3-Class-GSRequest-PHP) class to access the user profile and perform various activities. This is implemented using GSRequest's send method. The following code sends a request to set the current user's status to "I feel great":
 
 ```php
 // Define the API-Key and Secret key (the keys can be obtained from your site setup page on Gigya's website).
@@ -109,7 +109,7 @@ else
 
 ### Step 1: Defining the request
 
-Create a [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSRequest-PHP) instance:
+Create a [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/1.3-Class-GSRequest-PHP) instance:
 
 ```php
 $method = "socialize.setStatus";
@@ -117,7 +117,7 @@ $method = "socialize.setStatus";
 $request = new GSRequest($apiKey,$secretKey,$method);
 ```
 
-The parameters of the [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSRequest-PHP) constructor are:
+The parameters of the [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/1.3-Class-GSRequest-PHP) constructor are:
 
 - apiKey
 - secretKey
@@ -137,7 +137,7 @@ $request->setParam("param2", "value2");
 ...
 ```
 
-When a parameter is a complex object, use the GSObject class. See example in the Appendix below.
+When a parameter is a complex object, use the [GSObject](https://github.com/SAP/gigya-php-sdk/wiki/1.2-Class-GSObject-PHP) class. See example in the Appendix below.
 
 **Note**  
 In the [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416d906d70b21014bbc5a10ce4041860.html) you may find the list of available Gigya API methods and the list of parameters per each method.
@@ -150,7 +150,7 @@ Execute GSRequest's send method:
 $response = $request->send();
 ```
 
-The method returns a GSResponse object, which is handled in the next step.
+The method returns a [GSResponse](https://github.com/SAP/gigya-php-sdk/wiki/1.4-Class-GSResponse-PHP) object, which is handled in the next step.
 
 **Note**  
 By default, requests to the Gigya API are sent using the "us1.gigya.com" domain. If your site has been set up to use another of our data centers, you have to specify that the request should be sent to the specific data center. You must add the following line of code before calling the Send method:
@@ -161,11 +161,11 @@ $request->setAPIDomain("<Data_Center>");
 
 If you are not sure of your site's data center, see [Finding Your Data Center](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41573b6370b21014bbc5a10ce4041860.html).
 
-See the [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSRequest-PHP) documentation for more information.
+See the [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/1.3-Class-GSRequest-PHP) documentation for more information.
 
 ### Step 3: Handling the Response
 
-Use the [GSResponse](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSResponse-PHP) object to check the status of the response, and to receive response data:
+Use the [GSResponse](https://github.com/SAP/gigya-php-sdk/wiki/1.4-Class-GSResponse-PHP) object to check the status of the response, and to receive response data:
 
 ```php
 if($response->getErrorCode()==0)
@@ -179,7 +179,7 @@ else
 }
 ```
 
-The [GSResponse](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSResponse-PHP) object includes data fields. For each request method, the response data fields are different. Refer to REST API reference for the list of response data fields per method.
+The [GSResponse](https://github.com/SAP/gigya-php-sdk/wiki/1.4-Class-GSResponse-PHP) object includes data fields. For each request method, the response data fields are different. Refer to REST API reference for the list of response data fields per method.
 
 For example - handling a [socialize.getUserInfo](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417637a470b21014bbc5a10ce4041860.html) response:
 
@@ -210,7 +210,7 @@ else
 
 Signature validation is only necessary and supported when validating the signature of a response that was received on the client side and then passed to the server. Server-to-server calls do not contain the UIDSignature or signatureTimestamp properties in the response.
 
-The Gigya service supports a mechanism to verify the authenticity of the Gigya processes, to prevent fraud. When Gigya sends you information about a user, your server needs to know that it is actually coming from Gigya. For that cause, Gigya attaches a cryptographic signature to the responses that include user information. We highly recommend validating the signature. The [SigUtils](https://github.com/SAP/gigya-php-sdk/wiki/Class-SigUtils-PHP) class is a utility class for generating and validating signatures.
+The Gigya service supports a mechanism to verify the authenticity of the Gigya processes, to prevent fraud. When Gigya sends you information about a user, your server needs to know that it is actually coming from Gigya. For that cause, Gigya attaches a cryptographic signature to the responses that include user information. We highly recommend validating the signature. The [SigUtils](https://github.com/SAP/gigya-php-sdk/wiki/1.5-Class-SigUtils-PHP) class is a utility class for generating and validating signatures.
 
 For example, Gigya signs the socialize.getUserInfo method response. The following code validates the signature received with the 'socialize.getUserInfo' method response:
 
