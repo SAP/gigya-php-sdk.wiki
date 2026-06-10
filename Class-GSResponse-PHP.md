@@ -5,7 +5,7 @@ Wraps Gigya server's response.
 ## Method Summary  
 
 
-| Method  |   | Description | 
+| type  | Method  | Description | 
 |:-----|:-----|:-----| 
 | GSObject  | getData()  | Returns the response data. Please refer to the REST API reference, for a list of response data structure per method request.\n\nNote: If the request was sent with the format parameter set to \"xml\", the getData() will return null and you should use getResponseText() method instead (see below). We only parse response text into GSObject if the request format is \"json\" which is the default. | 
 | integer  | getErrorCode()  | Returns the result code of the operation. Code '0' indicates success, any other number indicates failure. For complete list of server error codes, see the Error Codes table. | 
