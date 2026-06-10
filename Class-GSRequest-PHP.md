@@ -12,3 +12,16 @@ This class is used for sending a request to SAP Customer Data Cloud from Gigya S
 
 ## Method Summary  
 
+
+| Method  | Description  | undefined | 
+|:-----|:-----|:-----| 
+| static&nbsp;string  | buildQS(GSObject&nbsp;$params)  | Converts a GSObject to a query string. |
+| GSObject | getParams() | Returns the 'params' field of the request. |  
+| GSResponse | send(integer&nbsp;$timeout=null) | Sends the request synchronously. The method returns a GSResponse object which represents Gigya's response. Parameter: <ul><li>timeout (optional) - using this parameter you may set a timeout to this request. The timeout is the number of milliseconds till returning timeout response. If the timeout expires, the server will return a response with a "Request Timeout" error (error code 504002).</li></ul> |  
+| static void | setCAFile(string&nbsp;$filename) | Give Gigya the path to the CA file on your computer. Set the filename parameter with the full path to the CA file on your computer. |  
+| void | setParam(string&nbsp;$param,&nbsp;mixed&nbsp;$val) | Sets a request parameter with a value. |  
+| static string | UrlEncode(string&nbsp;$value) | Applies URL encoding rules to the parameter string, and returns the outcome. |  
+| void | setProxy(string $proxy,<br>string $proxyUserPass=":",<br>integer&nbsp;$proxyType=CURLPROXY_HTTP)<br> | This method provides an option to specify a proxy, through which this request will be sent. Parameters: <ul><li>**proxy** (mandatory) - IP address of the proxy.</li><li>**proxyUserPass** (optional) - This parameter allows authentication via proxy. The format of this parameter is: "username:password".</li><li>**proxyType** (optional) - This parameter sets the proxy type on the cURL session. The parameter may receive one of the two constans: CURLPROXY_HTTP (default) or CURLPROXY_SOCKS5.</li></ul> |  
+| void | setCurlOptionsArray(array&nbsp;$curlArray) | This method enables setting multiple options for a cURL session, in addition to the option that is supported with the GSRequest.setProxy method. Parameter: <ul><li>apiDomain (mandatory) - The domain of the data center to be used. For example: <br><table><tr><th>Language</th><th>Code Snippet</th></tr><tr><td>PHP</td><td><pre lang="php">setAPIDomain("<Data_Center>");      </pre></td></tr></table></li></ul> |  
+
+
