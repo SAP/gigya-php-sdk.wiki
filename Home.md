@@ -77,11 +77,11 @@ The first interaction with Gigya must always be logging in. If the user is not l
 
 <img src="https://help.sap.com/doc/8b8d6fffe113457094a17701f63e3d6a/SHIP/en-US/loioa944d20b6cae10149d7e4133e4041860_LowRes.gif" />
 
-To learn more about the login process, see Social Login.
+To learn more about the login process, see [Social Login](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/4172d0a670b21014bbc5a10ce4041860.html).
 
 ## Sending a Request
 
-After you have logged in the user, you may use the GSRequest class to access the user profile and perform various activities. This is implemented using GSRequest's send method. The following code sends a request to set the current user's status to "I feel great":
+After you have logged in the user, you may use the [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSRequest-PHP) class to access the user profile and perform various activities. This is implemented using GSRequest's send method. The following code sends a request to set the current user's status to "I feel great":
 
 ```php
 // Define the API-Key and Secret key (the keys can be obtained from your site setup page on Gigya's website).
@@ -98,18 +98,18 @@ $response = $request->send();
 // Step 4 - handling the request's response.
 if($response->getErrorCode()==0)
 { // SUCCESS! response status = OK
-echo "Success in setStatus operation.";
+&nbsp;&nbsp;echo "Success in setStatus operation.";
 }
 else
 { // Error
-echo ("Got error on setStatus: " . $response->getErrorMessage());
-error_log($response->getLog());
+&nbsp;&nbsp;echo ("Got error on setStatus: " . $response->getErrorMessage());
+&nbsp;&nbsp;error_log($response->getLog());
 }
 ```
 
 ### Step 1: Defining the request
 
-Create a GSRequest instance:
+Create a [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSRequest-PHP) instance:
 
 ```php
 $method = "socialize.setStatus";
@@ -117,7 +117,7 @@ $method = "socialize.setStatus";
 $request = new GSRequest($apiKey,$secretKey,$method);
 ```
 
-The parameters of the GSRequest constructor are:
+The parameters of the [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSRequest-PHP) constructor are:
 
 - apiKey
 - secretKey
@@ -125,7 +125,7 @@ The parameters of the GSRequest constructor are:
 **Note**  
 For instructions for obtaining these keys, see above.
 
-- method - the Gigya API method to call, including namespace. For example: 'socialize.getUserInfo'. Refer to REST API reference for the list of available methods.
+- method - the Gigya API method to call, including namespace. For example: 'socialize.getUserInfo'. Refer to the [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416d906d70b21014bbc5a10ce4041860.html) for the list of available methods.
 
 ### Step 2: Adding parameters
 
