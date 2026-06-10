@@ -1,6 +1,6 @@
 # PHP Server SDK for SAP Customer Data Cloud  
 
-This document is a practical step-by-step guide for programmers who wish to integrate the Gigya service into their PHP application.  
+This document is a practical step-by-step guide for programmers who wish to integrate the Gigya service into their PHP application. Follow the steps below to get started, and use the [Library Reference](https://github.com/SAP/gigya-php-sdk/wiki/PHP-Reference) while implementing.  
 
 
 ## Supported PHP Versions
@@ -17,7 +17,7 @@ Follow these steps to integrate this library in your PHP application:
 ### Download and Installation
 
 #### Standalone
-1. Clone the repo
+1. Clone the [repo](https://github.com/SAP/gigya-php-sdk)
 2. Run
    ```
    composer update
@@ -39,7 +39,7 @@ It will now be possible to autoload Gigya PHP SDK:
 use Gigya\PHP
 ```
 
-If you are upgrading from a former version, make sure to read the SDK's Change Log.
+If you are upgrading from a former version, make sure to read the SDK's [Change Log](https://github.com/SAP/gigya-php-sdk/wiki/Changelog-(deprecated)) or [Release Notes](https://github.com/SAP/gigya-php-sdk/releases).
 
 ### Next Steps
 1. Obtain Gigya's APIKey and Secret key.
