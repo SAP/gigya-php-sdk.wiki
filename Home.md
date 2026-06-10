@@ -140,7 +140,7 @@ $request->setParam("param2", "value2");
 When a parameter is a complex object, use the GSObject class. See example in the Appendix below.
 
 **Note**  
-In the REST API reference you may find the list of available Gigya API methods and the list of parameters per each method.
+In the [REST API reference](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/416d906d70b21014bbc5a10ce4041860.html) you may find the list of available Gigya API methods and the list of parameters per each method.
 
 ### Step 3: Sending the request
 
@@ -159,13 +159,13 @@ By default, requests to the Gigya API are sent using the "us1.gigya.com" domain.
 $request->setAPIDomain("<Data_Center>");
 ```
 
-If you are not sure of your site's data center, see Finding Your Data Center.
+If you are not sure of your site's data center, see [Finding Your Data Center](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/41573b6370b21014bbc5a10ce4041860.html).
 
-See the GSRequest documentation for more information.
+See the [GSRequest](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSRequest-PHP) documentation for more information.
 
 ### Step 3: Handling the Response
 
-Use the GSResponse object to check the status of the response, and to receive response data:
+Use the [GSResponse](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSResponse-PHP) object to check the status of the response, and to receive response data:
 
 ```php
 if($response->getErrorCode()==0)
@@ -179,9 +179,9 @@ error_log($response->getLog());
 }
 ```
 
-The GSResponse object includes data fields. For each request method, the response data fields are different. Refer to REST API reference for the list of response data fields per method.
+The [GSResponse](https://github.com/SAP/gigya-php-sdk/wiki/Class-GSResponse-PHP) object includes data fields. For each request method, the response data fields are different. Refer to REST API reference for the list of response data fields per method.
 
-For example - handling a socialize.getUserInfo response:
+For example - handling a [socialize.getUserInfo](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417637a470b21014bbc5a10ce4041860.html) response:
 
 The response of 'socialize.getUserInfo' includes a 'user' object.
 
@@ -210,7 +210,7 @@ error_log($response->getLog());
 
 Signature validation is only necessary and supported when validating the signature of a response that was received on the client side and then passed to the server. Server-to-server calls do not contain the UIDSignature or signatureTimestamp properties in the response.
 
-The Gigya service supports a mechanism to verify the authenticity of the Gigya processes, to prevent fraud. When Gigya sends you information about a user, your server needs to know that it is actually coming from Gigya. For that cause, Gigya attaches a cryptographic signature to the responses that include user information. We highly recommend validating the signature. The SigUtils class is a utility class for generating and validating signatures.
+The Gigya service supports a mechanism to verify the authenticity of the Gigya processes, to prevent fraud. When Gigya sends you information about a user, your server needs to know that it is actually coming from Gigya. For that cause, Gigya attaches a cryptographic signature to the responses that include user information. We highly recommend validating the signature. The [SigUtils](https://github.com/SAP/gigya-php-sdk/wiki/Class-SigUtils-PHP) class is a utility class for generating and validating signatures.
 
 For example, Gigya signs the socialize.getUserInfo method response. The following code validates the signature received with the 'socialize.getUserInfo' method response:
 
@@ -228,11 +228,11 @@ echo ("Fraud!!!");
 }
 ```
 
-The parameters of the validateUserSignature method are:
+The parameters of the **validateUserSignature** method are:
 
 - UID - the user's unique ID
 - signatureTimestamp - The GMT time of the response in UNIX time format (i.e. the number of seconds since Jan. 1st 1970). The method validates that the timestamp is within five minutes of the current time on your server.
-- secretKey - The key to verification is your partner's "Secret Key". Your secret key (provided in BASE64 encoding) is located at the bottom of the Dashboard section on Gigya's website (Read more above).
+- secretKey - The key to verification is your partner's "Secret Key". Your secret key (provided in BASE64 encoding) is located at the bottom of the Dashboard section of the SAP Customer Data Cloud admin console.
 - UIDSignature - the cryptographic signature.
 
 All the parameters, with the exception of the secretKey, should be taken from the 'User' object received with the 'getUserInfo' method response.
@@ -241,4 +241,4 @@ The method returns a Boolean value, signifying if the signature is valid or not.
 
 ## Appendix II - Demo Site
 
-The Daily Recipe is a Gigya demo site written in PHP and JavaScript. This demo outlines how to make a web site social using Gigya's platform. The demo uses Gigya's PHP SDK and Web SDK. The demo site's code is available for you to download, use, and learn about the site implementation.
+The [Daily Recipe](https://gigyademo.com) is a Gigya demo site written in PHP and JavaScript. This demo site outlines how to make a web site social using Gigya's platform. The demo uses the [PHP SDK](https://github.com/SAP/gigya-php-sdk/wiki) for SAP Customer Data Cloud and the [Web SDK](https://help.sap.com/docs/SAP_CUSTOMER_DATA_CLOUD/8b8d6fffe113457094a17701f63e3d6a/417f1e0c70b21014bbc5a10ce4041860.html). The demo site's code is available for you to [download](https://gigyademo.com/bin/resources/demosite/raas-demo-2.3.936b.zip), use, and learn about the site's implementation.
